@@ -90,4 +90,19 @@ function showCredits() {
 
 const devPlay = import.meta.env.DEV ? new URLSearchParams(location.search).get('play') : null;
 if (import.meta.env.DEV && location.search.includes('chars')) import('./scenes/charTest.js').then((m) => m.charTest());
-else if (devPlay != null) play(Number(devPlay)); else title();
+else if (devPlay != null) play(Number(devPlay)); else soundGate();
+
+/** First screen on every visit: ask her to turn the sound on; the tap also unlocks audio on phones. */
+function soundGate() {
+  const el = h('div.screen.sound-gate', {},
+    h('div.sound-gate-icon', {}, '🔊'),
+    h('div.sound-gate-title', {}, 'شعلي الصوت قبل ما تبداي'),
+    h('div.sound-gate-text', {}, 'اللعبة فيها موسيقى وأصوات 🎶', h('br'), 'تأكدي بلي التليفون ماشي على الصامت، وطلعي الصوت شوية.'),
+    h('button.btn', { onClick: () => {
+      unlockAudio();
+      if (isMuted()) { setMuted(false); muteBtn.textContent = '🔊'; }
+      sfx.good();
+      title();
+    } }, 'واخا، شعلتو 🎧'));
+  showScreen(el);
+}
