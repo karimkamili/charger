@@ -1,4 +1,4 @@
-// All sound is synthesized with WebAudio: no audio files to license or download.
+// Music and most sounds are synthesized with WebAudio; a few recorded voice clips live in public/sfx.
 let ctx = null;
 let master, musicBus, sfxBus;
 let muted = false;
@@ -165,4 +165,32 @@ export function stopMusic(fade = 1.2) {
   m.gain.gain.setValueAtTime(m.gain.gain.value, ctx.currentTime);
   m.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + fade);
   setTimeout(() => m.gain.disconnect(), fade * 1000 + 2000);
+}
+
+// ── recorded voice clips (public/sfx) ──
+const voiceBufs = {};
+const voicePlaying = {};
+/** Start downloading and decoding the clips early so they play on time. */
+export function preloadVoices(names) {
+  for (const n of names) {
+    if (voiceBufs[n]) continue;
+    voiceBufs[n] = fetch(`${import.meta.env.BASE_URL}sfx/${n}.mp3`)
+      .then((r) => r.arrayBuffer())
+      .then((b) => new Promise((res, rej) => ensure().decodeAudioData(b, res, rej)))
+      .catch(() => null);
+  }
+}
+/** Play a clip through the sfx bus (so mute works). With noOverlap it is skipped while already playing. */
+export async function playVoice(name, { volume = 1.4, noOverlap = false } = {}) {
+  if (noOverlap && voicePlaying[name]) return;
+  preloadVoices([name]);
+  const c = ensure(); const buf = await voiceBufs[name];
+  if (!c || !buf) return;
+  if (noOverlap && voicePlaying[name]) return;
+  const src = c.createBufferSource(); src.buffer = buf;
+  const g = c.createGain(); g.gain.value = volume;
+  src.connect(g); g.connect(sfxBus);
+  voicePlaying[name] = true;
+  src.onended = () => { voicePlaying[name] = false; };
+  src.start();
 }

@@ -1,5 +1,5 @@
 import { h, wait, toast } from '../ui/dom.js';
-import { sfx } from '../core/audio.js';
+import { sfx, playVoice } from '../core/audio.js';
 import './docsGame.css';
 
 // Photos fall from the top. Drag each into the "Document" box before it reaches the
@@ -110,6 +110,7 @@ export function docsGame(total = 47) {
       it.gone = true; items.delete(it);
       it.el.classList.add('squished');
       sfx.squish();
+      playVoice('lsh', { noOverlap: true });
       toast(SQUISH[missed++ % SQUISH.length], 1400);
       queue.push(it.idx); // comes back later
       setTimeout(() => it.el.remove(), 600);

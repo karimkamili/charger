@@ -3,6 +3,7 @@ import { engine } from '../core/engine.js';
 import { loadModels, instance, prefetch } from '../core/loader.js';
 import { PRESETS, makeSky, makeSea, makeLights } from './env.js';
 import { makeScooter } from './scooter.js';
+import { playVoice } from '../core/audio.js';
 
 const MODELS = ['mosque', 'street_block', 'urban_block', 'mixed_facade', 'balcony_facade', 'storefronts', 'taxi', 'lantern'];
 
@@ -79,7 +80,9 @@ export async function startTitleScene() {
     camera.position.set(Math.sin(t * 0.08) * 0.8, 2.2 + Math.sin(t * 0.13) * 0.15, 12);
     look.set(0, 9, -100);
     camera.lookAt(look);
+    const before = sx;
     sx += dt * 7; if (sx > 14) sx = -14 - Math.random() * 20;
+    if (before < -3 && sx >= -3) playVoice('faaah'); // the scooter zooms past the camera
     scooter.position.x = sx;
     scooter.position.y = Math.abs(Math.sin(t * 14)) * 0.02;
     scooter.userData.spin(sx);

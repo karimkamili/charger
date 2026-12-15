@@ -1,7 +1,7 @@
 import './styles/main.css';
 import { h, ui, showScreen, storyCard } from './ui/dom.js';
 import { engine } from './core/engine.js';
-import { unlockAudio, playMusic, sfx, isMuted, setMuted } from './core/audio.js';
+import { unlockAudio, playMusic, sfx, isMuted, setMuted, preloadVoices, playVoice } from './core/audio.js';
 import { loadSave, getSave, completeLevel, resetSave, writeSave } from './core/save.js';
 import { startTitleScene } from './scenes/title.js';
 import credits from './data/credits.json';
@@ -47,7 +47,7 @@ async function title() {
       h('h1.title-logo', {}, 'الشاحن ', h('span.title-plug', {}, '🔌')),
       h('div.title-sub', {}, 'من مهدي، لوئام 🤍')),
     h('div.title-menu', {},
-      h('button.btn', { onClick: () => { unlockAudio(); sfx.tap(); resetSave(); play(0); } }, 'ابدئي'),
+      h('button.btn', { onClick: () => { unlockAudio(); sfx.tap(); playVoice('merhba'); resetSave(); play(0); } }, 'ابدئي'),
       h('button.btn.ghost', { disabled: !canContinue, onClick: () => { unlockAudio(); sfx.tap(); play(save.level); } }, 'كمّلي'),
       h('button.btn.ghost', { onClick: () => { unlockAudio(); sfx.tap(); showCredits(); } }, 'الاعتمادات')));
   await showScreen(el);
@@ -94,6 +94,7 @@ else if (devPlay != null) play(Number(devPlay)); else soundGate();
 
 /** First screen on every visit: ask her to turn the sound on; the tap also unlocks audio on phones. */
 function soundGate() {
+  preloadVoices(['salam', 'faaah', 'merhba', 'lsh']);
   const el = h('div.screen.sound-gate', {},
     h('div.sound-gate-icon', {}, '🔊'),
     h('div.sound-gate-title', {}, 'شعلي الصوت قبل ما تبداي'),
@@ -102,6 +103,7 @@ function soundGate() {
       unlockAudio();
       if (isMuted()) { setMuted(false); muteBtn.textContent = '🔊'; }
       sfx.good();
+      playVoice('salam'); // plays while the title scene loads
       title();
     } }, 'واخا، شعلتو 🎧'));
   showScreen(el);
