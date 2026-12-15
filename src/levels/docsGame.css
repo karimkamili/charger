@@ -1,0 +1,58 @@
+.dg { position: absolute; inset: 0; z-index: 10; direction: ltr; overflow: hidden; touch-action: none; background: linear-gradient(180deg, #fdf3e4 0%, #f6dcc0 100%); color: var(--ink); }
+.dg::before { /* classroom wall doodles */
+  content: '✏️   🌈   ⭐   🖍️   ✂️'; position: absolute; top: calc(64px + var(--safe-top)); left: 0; right: 0; text-align: center;
+  font-size: 22px; opacity: .18; letter-spacing: 6px; pointer-events: none;
+}
+.dg-top { position: absolute; top: calc(10px + var(--safe-top)); left: 0; right: 0; display: flex; justify-content: center; z-index: 5; pointer-events: none; }
+.dg-count { background: #fff; padding: 6px 18px; border-radius: 99px; font-size: 22px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,.12); direction: ltr; display: flex; gap: 6px; align-items: center; }
+.dg-field { position: absolute; inset: 0; }
+.dg-photo.dg-item { position: absolute; left: 0; top: 0; will-change: transform; cursor: grab; touch-action: none; z-index: 3; }
+.dg-item.held { z-index: 6; filter: drop-shadow(0 12px 14px rgba(0,0,0,.3)); }
+.dg-item.held .dg-photo { transform: scale(1.12); }
+.dg-photo {
+  position: relative; width: 92px; height: 92px; border-radius: 10px; border: 5px solid #fff; overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,.2); transition: transform .15s;
+}
+.dg-scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0; font-size: 34px; }
+.dg-scene span:nth-child(2) { font-size: 30px; transform: translate(-4px, 10px); }
+.dg-photo.blur .dg-scene { filter: blur(3.5px); }
+.dg-finger { position: absolute; width: 80px; height: 90px; right: -26px; bottom: -30px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ffcfb8, #e8957a 60%, #b5604a); opacity: .95; filter: blur(2px); }
+.dg-glue { position: absolute; width: 22px; height: 16px; left: 10px; top: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,.55) 40%, rgba(255,255,255,.15)); }
+.dg-glue.b { left: 52px; top: 50px; width: 28px; height: 20px; }
+.dg-glue.c { left: 30px; top: 62px; width: 14px; height: 24px; }
+.dg-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 30px; text-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.dg-dur { position: absolute; bottom: 3px; left: 5px; color: #fff; font-size: 11px; direction: ltr; }
+.dg-item.saved { animation: toDoc .4s ease-in forwards; }
+@keyframes toDoc { to { opacity: 0; scale: .2; } }
+.dg-item.squished .dg-photo { animation: squish .55s ease-in forwards; }
+@keyframes squish { 40% { transform: scale(1.2, .5); filter: blur(2px) saturate(.4); } 100% { transform: scale(1.6, .05); opacity: 0; filter: blur(6px); } }
+
+.dg-doc {
+  position: absolute; right: 10px; top: 32%; width: 108px; height: 150px; z-index: 2;
+  border-radius: 18px; background: linear-gradient(180deg, #e3f7e8, #b8ecc6); border: 3px dashed #25a35a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  box-shadow: 0 8px 24px rgba(37,163,90,.25); transition: transform .15s, box-shadow .15s;
+}
+.dg-doc.hot { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(37,211,102,.4); }
+.dg-doc.pop { animation: docPop .3s; }
+@keyframes docPop { 50% { transform: scale(1.15) } }
+.dg-doc-icon { font-size: 46px; }
+.dg-doc-label { font-weight: 800; color: #1a7a44; font-size: 17px; }
+
+.dg-crush {
+  position: absolute; left: 0; right: 0; bottom: 0; height: calc(64px + var(--safe-bottom)); padding-bottom: var(--safe-bottom); z-index: 2;
+  background: repeating-linear-gradient(-45deg, #5b5160, #5b5160 14px, #4a414e 14px, #4a414e 28px);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+  box-shadow: 0 -6px 20px rgba(0,0,0,.2);
+}
+.dg-float { position: absolute; z-index: 7; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 10px; white-space: nowrap; animation: floatUp 1.3s ease-out forwards; pointer-events: none; }
+@keyframes floatUp { from { transform: translateY(0); opacity: 1 } to { transform: translateY(-60px); opacity: 0 } }
+
+.dg-help, .dg-done { direction: rtl;
+  position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(253, 243, 228, .92); font-size: 21px; font-weight: 700; text-align: center; padding: 30px;
+}
+.dg-help .latin { font-size: 26px; color: #1a7a44; }
+.dg-help .btn { margin-top: 20px; }
+.dg-done { animation: fadeIn .4s both; font-size: 24px; }
+.dg-done div:first-child { font-size: 40px; font-weight: 800; direction: ltr; }

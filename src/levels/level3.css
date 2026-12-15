@@ -1,0 +1,38 @@
+.l3 { background: #10142a; }
+.l3-room {
+  position: relative; flex: 0 0 52%; overflow: hidden; direction: ltr; touch-action: none;
+  background: linear-gradient(180deg, #232a52 0%, #2d3466 62%, #4a3b5c 62.2%, #5b4762 100%);
+}
+.l3-chat { position: relative; flex: 1; min-height: 0; border-top: 3px solid #0b0d1d; }
+.l3-chat .chat-header { padding-top: 8px; }
+.l3-window { position: absolute; left: 8%; top: 10%; width: 30%; height: 34%; border: 6px solid #8b6a4f; border-radius: 6px; background: linear-gradient(180deg, #0b1030, #1b2458); overflow: hidden; }
+.l3-moon { position: absolute; right: 10%; top: 10%; font-size: 30px; filter: drop-shadow(0 0 12px #fff6c8); }
+.l3-window i { position: absolute; width: 3px; height: 3px; background: #fff; border-radius: 50%; animation: blink 2s infinite; }
+.l3-window .s1 { left: 20%; top: 30%; } .l3-window .s2 { left: 45%; top: 60%; animation-delay: .7s } .l3-window .s3 { left: 15%; top: 75%; animation-delay: 1.3s }
+.l3-lamp { position: absolute; right: 8%; top: 0; width: 120px; height: 160px; background: radial-gradient(circle at 50% 30%, rgba(255,214,140,.45), transparent 65%); pointer-events: none; }
+.l3-table { position: absolute; left: 6%; bottom: 20%; width: 34%; height: 12px; background: #8b6a4f; border-radius: 4px; }
+.l3-table::after { content: ''; position: absolute; left: 10%; right: 10%; top: 12px; height: 46px; border-left: 8px solid #6d5039; border-right: 8px solid #6d5039; }
+.l3-plate { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-size: 38px; transition: transform .2s; }
+.l3-plate.nom { animation: nom .6s; }
+@keyframes nom { 25% { transform: translateX(-50%) scale(.8) rotate(-10deg) } 75% { transform: translateX(-50%) scale(.85) rotate(8deg) } }
+.l3-bed { position: absolute; right: 4%; bottom: 14%; width: 46%; height: 26%; background: #6d5039; border-radius: 10px 10px 4px 4px; }
+.l3-pillow { position: absolute; right: 8%; top: -14px; width: 34%; height: 32px; background: #f3e9ff; border-radius: 16px; box-shadow: inset 0 -4px 0 #d8c8f0; }
+.l3-blanket { position: absolute; left: 0; right: 0; top: 18px; bottom: 0; background: repeating-linear-gradient(45deg, #c95f7f, #c95f7f 10px, #d4718f 10px, #d4718f 20px); border-radius: 8px; }
+.l3-wiam { position: absolute; right: 22%; bottom: 36%; font-size: 26px; animation: bob 2s ease-in-out infinite; }
+.l3-cat { position: absolute; left: 0; top: 0; font-size: 58px; z-index: 4; cursor: pointer; will-change: transform; filter: drop-shadow(0 0 3px rgba(255,255,255,.7)) drop-shadow(0 4px 4px rgba(0,0,0,.4)); padding: 10px; }
+.l3-cat-face { display: inline-block; transition: transform .15s; }
+.l3-cat.flip .l3-cat-face { transform: scaleX(-1); }
+.l3-cat.jump { animation: catJump .4s; }
+@keyframes catJump { 50% { margin-top: -40px } }
+.l3-cat.asleep::after { content: '💤'; position: absolute; top: -10px; right: -6px; font-size: 24px; animation: bob 1.2s infinite; }
+.l3-cat.shake { animation: shake .3s; }
+@keyframes shake { 25% { margin-left: -6px } 75% { margin-left: 6px } }
+.l3-bubble { position: absolute; z-index: 6; transform: translateX(-50%); background: #fff; color: var(--ink); font-weight: 800; font-size: 15px; padding: 4px 12px; border-radius: 12px; opacity: 0; pointer-events: none; white-space: nowrap; direction: rtl; }
+.l3-bubble.show { animation: floatUp 1.2s ease-out forwards; }
+.l3-score { position: absolute; top: calc(10px + var(--safe-top)); left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.92); color: var(--ink); font-weight: 800; padding: 4px 16px; border-radius: 99px; font-size: 18px; direction: ltr; z-index: 5; }
+.l3-score.pop { animation: docPop .3s; }
+.l3-timer { height: 5px; background: rgba(0,0,0,.1); }
+.l3-timer div { height: 100%; background: linear-gradient(90deg, #25d366, #ffb15c, #ff5a5a); transform-origin: left; animation: timerShrink linear forwards; }
+@keyframes timerShrink { from { transform: scaleX(1) } to { transform: scaleX(0) } }
+.l3-photo { width: 100%; height: 100%; background: radial-gradient(circle at 50% 60%, #4a3b5c, #1b1430); display: grid; place-items: center; font-size: 70px; position: relative; }
+.l3-photo-eyes { position: absolute; top: 30%; left: 52%; font-size: 22px; }

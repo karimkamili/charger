@@ -1,0 +1,65 @@
+/* ───────── Chapter 4 + finale ───────── */
+
+/* L10 — fear vs longing */
+.l10 { background: #0e1426; }
+.l10-panel { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 16px 16px calc(18px + var(--safe-bottom)); background: linear-gradient(180deg, rgba(20,16,36,0), rgba(20,16,36,.92) 22%); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.l10-panel.shake { animation: shake .3s; }
+.l10-panel.out { animation: fadeOut .4s both; }
+.l10-meters { display: flex; gap: 46px; align-items: flex-end; }
+.l10-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.l10-bar { position: relative; width: 44px; height: 150px; border-radius: 22px; background: rgba(255,255,255,.14); overflow: hidden; }
+.l10-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 50%; border-radius: 22px; }
+.l10-fill.fear { background: linear-gradient(0deg, #4a5a8a, #9aa8d6); }
+.l10-fill.long { background: linear-gradient(0deg, #ff4f7e, #ffa0bd); box-shadow: 0 0 18px rgba(255,90,140,.6); }
+.l10-lab { color: #fff; font-weight: 800; font-size: 15px; }
+.l10-btn { opacity: .55; transition: opacity .2s, transform .2s; }
+.l10-btn.go { opacity: 1; animation: pulse 1s infinite; }
+
+/* L11 — memory cards */
+.l11-mem { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; background: rgba(40,15,30,.45); animation: fadeIn .3s both; }
+.l11-mem.out { animation: fadeOut .3s both; }
+.l11-mem-card { width: min(80vw, 300px); background: linear-gradient(160deg, #fff7e8, #ffd9c2); color: var(--ink); border-radius: 22px; padding: 22px 18px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.4); animation: logoIn .6s both; transform: rotate(-2deg); }
+.l11-mem-emo { font-size: 64px; line-height: 1.1; }
+.l11-mem-t { font-size: 22px; font-weight: 800; margin-top: 6px; }
+.l11-mem-c { font-size: 16px; opacity: .8; margin-top: 4px; line-height: 1.6; }
+.l11-mem-card::after { content: 'اضغطي باش تكمّلي'; display: block; margin-top: 14px; font-size: 12px; opacity: .45; }
+
+/* finale */
+.fin-say { position: absolute; left: 14px; right: 14px; bottom: calc(40px + var(--safe-bottom)); z-index: 8; background: rgba(30,18,40,.82); color: #fff; border-radius: 18px; padding: 14px 16px; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.7; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; pointer-events: none; backdrop-filter: blur(4px); }
+.fin-say.on { opacity: 1; transform: none; }
+.fin-say div[dir="ltr"] { color: #ffd59a; font-size: 20px; }
+.fin-tap { position: absolute; left: 0; right: 0; bottom: calc(18px + var(--safe-bottom)); text-align: center; color: #fff; font-size: 14px; opacity: .7; animation: blink 1.6s infinite; z-index: 8; }
+.fin-jacket { position: absolute; left: 40%; top: 46%; font-size: 52px; z-index: 9; animation: jacket 1.3s ease-in-out forwards; pointer-events: none; }
+@keyframes jacket { from { transform: translate(0, 0) scale(.6); opacity: 0 } 30% { opacity: 1 } to { transform: translate(18vw, -4vh) scale(1.1); opacity: 0 } }
+.fin-hold { position: absolute; left: 50%; bottom: calc(36px + var(--safe-bottom)); transform: translateX(-50%); z-index: 9; border: 0; background: none; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; touch-action: none; cursor: pointer; -webkit-touch-callout: none; }
+.fin-hold span { position: absolute; top: 22px; font-size: 40px; pointer-events: none; }
+.fin-hold small { font-size: 15px; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.fin-hold-ring { width: 92px; height: 92px; border-radius: 50%; background: rgba(30,18,40,.6); padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.fin-hold-fill { --p: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(#ff6f9a calc(var(--p) * 360deg), rgba(255,255,255,.18) 0); -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%); mask: radial-gradient(circle, transparent 58%, #000 60%); }
+.fin-hold.held .fin-hold-ring { transform: scale(1.08); transition: transform .15s; }
+.fin-confetti { position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden; }
+.fin-photo { position: absolute !important; top: -90px; width: 52px !important; height: 52px !important; font-size: 14px; animation: confetti linear forwards; }
+.fin-heart-c { position: absolute; top: -40px; font-size: 24px; animation: confetti linear forwards; }
+@keyframes confetti { to { transform: translate(var(--dx, 0), 115vh) rotate(var(--r, 360deg)); } }
+.fin-kiss { position: absolute; left: 0; right: 0; bottom: calc(30px + var(--safe-bottom)); z-index: 9; text-align: center; animation: fadeIn .5s both; }
+.fin-kiss-q { color: #fff; font-size: 18px; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.6); margin-bottom: 10px; }
+.fin-kiss-row { display: flex; justify-content: center; gap: 12px; }
+.fin-heart { width: 100px; border: 0; border-radius: 22px; background: rgba(255,246,234,.92); color: var(--ink); padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: inherit; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.fin-heart span { font-size: 38px; line-height: 1.1; pointer-events: none; }
+.fin-heart small { font-size: 12.5px; font-weight: 700; min-height: 1.4em; pointer-events: none; }
+.fin-heart:active { transform: scale(.94); }
+.fin-veil { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(ellipse at center, transparent 40%, rgba(20,6,20,.75)); opacity: 1; transition: background 1.2s; animation: fadeIn 1.4s both; }
+.fin-veil.on { background: #000; }
+.fin-blush { background: #ffe1e8; color: #a3123f; }
+.fin-blush::after { content: ' 😳'; }
+.chat-sticker.fin-morph { animation: morph 2.8s ease-in-out both; }
+@keyframes morph { 0% { transform: scale(1) } 45% { transform: scale(.2) rotate(-25deg); opacity: .2 } 55% { transform: scale(.2); opacity: .2 } 80% { transform: scale(1.25) } 100% { transform: scale(1) } }
+.fin-end { align-items: center; justify-content: center; gap: 14px; padding: 20px; background: radial-gradient(circle at 50% 35%, #ff9a7a, #8a3a6a 55%, #2a1838); }
+.fin-end-heart { font-size: 64px; animation: pulse 1.3s infinite; }
+.fin-answer { text-decoration: none; font-size: 28px; padding: 20px 46px; background: linear-gradient(180deg, #7df0a6, #25d366); box-shadow: 0 6px 0 #138a40, 0 14px 34px rgba(0,0,0,.3); color: #06331a; }
+.fin-answer:active { box-shadow: 0 2px 0 #138a40; }
+.fin-credits { min-width: 0; font-size: 16px; padding: 10px 26px; }
+.fin-ask { color: #fff; font-size: 20px; font-weight: 800; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.fin-q { width: min(86vw, 360px); border: 0; border-radius: 16px; padding: 12px 14px; font-family: inherit; font-size: 16px; line-height: 1.5; resize: none; background: rgba(255,250,242,.95); color: var(--ink); outline: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); -webkit-user-select: text; user-select: text; }
+.fin-q:focus { box-shadow: 0 0 0 3px #25d366, 0 6px 18px rgba(0,0,0,.2); }
+.fin-answer { margin-top: 8px; }
