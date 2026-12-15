@@ -1,5 +1,5 @@
 import { h, wait, toast } from '../ui/dom.js';
-import { sfx, playVoice } from '../core/audio.js';
+import { sfx, playVoice, stopVoices } from '../core/audio.js';
 import './docsGame.css';
 
 // Photos fall from the top. Drag each into the "Document" box before it reaches the
@@ -143,6 +143,7 @@ export function docsGame(total = 47) {
     const finish = async () => {
       running = false;
       sfx.win();
+      stopVoices(); playVoice('wathqa'); // she made it: all 47 photos saved
       root.append(h('div.dg-done', {}, h('div', {}, '47 / 47 📄'), h('div', {}, 'وصلو كاملين بالجودة ديالهم ✨')));
       await wait(1800);
       resolve({ missed });

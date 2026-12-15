@@ -94,7 +94,7 @@ else if (devPlay != null) play(Number(devPlay)); else soundGate();
 
 /** First screen on every visit: ask her to turn the sound on; the tap also unlocks audio on phones. */
 function soundGate() {
-  preloadVoices(['salam', 'faaah', 'merhba', 'lsh']);
+  preloadVoices(['salam', 'faaah', 'merhba', 'lsh', 'wathqa']);
   const el = h('div.screen.sound-gate', {},
     h('div.sound-gate-icon', {}, '🔊'),
     h('div.sound-gate-title', {}, 'شعلي الصوت قبل ما تبداي'),

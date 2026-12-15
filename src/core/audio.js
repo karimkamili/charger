@@ -170,6 +170,9 @@ export function stopMusic(fade = 1.2) {
 // ── recorded voice clips (public/sfx) ──
 const voiceBufs = {};
 const voicePlaying = {};
+const voiceSrcs = new Set();
+/** Cut every recorded clip that is still playing. */
+export function stopVoices() { for (const s of voiceSrcs) { try { s.stop(); } catch {} } voiceSrcs.clear(); }
 /** Start downloading and decoding the clips early so they play on time. */
 export function preloadVoices(names) {
   for (const n of names) {
@@ -190,7 +193,7 @@ export async function playVoice(name, { volume = 1.4, noOverlap = false } = {}) 
   const src = c.createBufferSource(); src.buffer = buf;
   const g = c.createGain(); g.gain.value = volume;
   src.connect(g); g.connect(sfxBus);
-  voicePlaying[name] = true;
-  src.onended = () => { voicePlaying[name] = false; };
+  voicePlaying[name] = true; voiceSrcs.add(src);
+  src.onended = () => { voicePlaying[name] = false; voiceSrcs.delete(src); };
   src.start();
 }
