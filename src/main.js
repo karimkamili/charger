@@ -88,6 +88,6 @@ function showCredits() {
   showScreen(el);
 }
 
-const devPlay = import.meta.env.DEV && new URLSearchParams(location.search).get('play');
+const devPlay = import.meta.env.DEV ? new URLSearchParams(location.search).get('play') : null;
 if (import.meta.env.DEV && location.search.includes('chars')) import('./scenes/charTest.js').then((m) => m.charTest());
 else if (devPlay != null) play(Number(devPlay)); else title();
